@@ -17,8 +17,8 @@ const BLANK={
 };
 let DB;
 (function load(){
-  let raw=localStorage.getItem(KEY);
-  if(raw===null){ for(const k of OLD){ const o=localStorage.getItem(k); if(o){ raw=o; break; } } }
+  let raw=null;
+  try{ raw=localStorage.getItem(KEY); if(raw===null){ for(const k of OLD){ const o=localStorage.getItem(k); if(o){ raw=o; break; } } } }catch(e){ raw=null; }
   try{ DB=deepMerge(structuredClone(BLANK), JSON.parse(raw||'{}')); }
   catch(e){ DB=structuredClone(BLANK); }
 })();
